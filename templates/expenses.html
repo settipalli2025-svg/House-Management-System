@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Management</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Expense Management</h1>
+
+    <h2>Add New Expense</h2>
+
+    <form action="/add_expense" method="POST">
+
+        <label>Category:</label>
+        <select name="category" required>
+            <option>Food</option>
+            <option>Electricity</option>
+            <option>Water</option>
+            <option>Shopping</option>
+            <option>Other</option>
+        </select>
+
+        <br><br>
+
+        <label>Amount:</label>
+        <input type="number" name="amount"
+               step="0.01" min="0.01" required>
+
+        <br><br>
+
+        <label>Description:</label>
+        <input type="text" name="description">
+
+        <br><br>
+
+        <label>Date:</label>
+        <input type="date" name="date" required>
+
+        <br><br>
+
+        <button type="submit">Add Expense</button>
+
+    </form>
+
+    <h2>Total Expenses: ₹{{ total }}</h2>
+
+    <h2>Expense Records</h2>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>ID</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Description</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+
+        {% for expense in expenses %}
+
+        <tr>
+            <td>{{ expense.id }}</td>
+            <td>{{ expense.category }}</td>
+            <td>₹{{ expense.amount }}</td>
+            <td>{{ expense.description }}</td>
+            <td>{{ expense.date }}</td>
+            <td>
+                <td>
+    <a href="/edit_expense/{{ expense.id }}">
+        Edit
+    </a>
+
+    <form action="/delete_expense/{{ expense.id }}"
+          method="POST"
+          style="display:inline">
+
+        <button type="submit">Delete</button>
+
+    </form>
+</td>
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/">Back to Dashboard</a>
+
+</body>
+</html>

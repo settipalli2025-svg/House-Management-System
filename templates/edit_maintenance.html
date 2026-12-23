@@ -1,0 +1,81 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Maintenance</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Edit Maintenance Record</h1>
+</header>
+
+<main>
+
+    <form action="/update_maintenance/{{ record.id }}"
+          method="POST">
+
+        <label>Title:</label>
+        <input type="text" name="title"
+               value="{{ record.title }}" required>
+
+        <label>Category:</label>
+        <select name="category" required>
+            {% for category in
+            ['Plumbing', 'Electrical', 'Appliance',
+             'Cleaning', 'Painting', 'Other'] %}
+                <option value="{{ category }}"
+                {% if record.category == category %}
+                    selected
+                {% endif %}>
+                    {{ category }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Description:</label>
+        <textarea name="description">{{ record.description or '' }}</textarea>
+
+        <label>Cost:</label>
+        <input type="number" name="cost"
+               min="0" step="0.01"
+               value="{{ record.cost }}" required>
+
+        <label>Date:</label>
+        <input type="date" name="maintenance_date"
+               value="{{ record.maintenance_date }}" required>
+
+        <label>Status:</label>
+        <select name="status">
+            <option value="Pending"
+                {% if record.status == 'Pending' %}selected{% endif %}>
+                Pending
+            </option>
+
+            <option value="Ongoing"
+                {% if record.status == 'Ongoing' %}selected{% endif %}>
+                Ongoing
+            </option>
+
+            <option value="Completed"
+                {% if record.status == 'Completed' %}selected{% endif %}>
+                Completed
+            </option>
+        </select>
+
+        <button type="submit">Update Record</button>
+
+    </form>
+
+    <br>
+
+    <a href="/maintenance">Back to Maintenance</a>
+
+</main>
+
+</body>
+</html>
+```

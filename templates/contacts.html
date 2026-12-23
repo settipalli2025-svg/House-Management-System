@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency Contacts</title><style>
+body{font-family:Arial,sans-serif;background:#f4f6f9;margin:0;padding:24px;color:#222}
+main{max-width:1000px;margin:auto;background:white;padding:24px;border-radius:12px}
+form{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}input,select,textarea{padding:10px;border:1px solid #ccc;border-radius:6px}
+button{padding:9px 14px;border:0;border-radius:6px;background:#2563eb;color:white;cursor:pointer}
+li{padding:12px 0;border-bottom:1px solid #eee}a{color:#2563eb}
+.small{color:#666}.delete{background:#b91c1c}
+</style></head><body><main><p><a href="/">← Dashboard</a></p><h1>Emergency Contacts</h1>
+<form method="POST"><input name="name" placeholder="Name" required><input name="relationship" placeholder="Relationship">
+<input name="phone" placeholder="Phone number" required><input type="email" name="email" placeholder="Email"><input name="notes" placeholder="Notes"><button>Add contact</button></form>
+<ul>{% for c in contacts %}<li><b>{{ c.name }}</b> — {{ c.relationship or '' }} — <a href="tel:{{ c.phone }}">{{ c.phone }}</a> {{ c.email or '' }} {{ c.notes or '' }}
+<form method="POST" action="{{ url_for('delete_emergency_contact', item_id=c.id) }}"><button class="delete">Delete</button></form></li>{% else %}<p>No emergency contacts saved.</p>{% endfor %}</ul>
+</main></body></html>

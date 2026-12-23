@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Household Documents</title><style>
+body{font-family:Arial,sans-serif;background:#f4f6f9;margin:0;padding:24px;color:#222}
+main{max-width:1000px;margin:auto;background:white;padding:24px;border-radius:12px}
+form{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}input,select,textarea{padding:10px;border:1px solid #ccc;border-radius:6px}
+button{padding:9px 14px;border:0;border-radius:6px;background:#2563eb;color:white;cursor:pointer}
+li{padding:12px 0;border-bottom:1px solid #eee}a{color:#2563eb}
+.small{color:#666}.delete{background:#b91c1c}
+</style></head><body><main><p><a href="/">← Dashboard</a></p><h1>Household Documents</h1>
+<p class="small">This module stores document details and expiry dates. It does not upload or store the actual document files.</p>
+<form method="POST"><input name="document_name" placeholder="Document name" required><input name="category" placeholder="Category">
+<input name="holder_name" placeholder="Document holder"><label>Issue date <input type="date" name="issue_date"></label>
+<label>Expiry date <input type="date" name="expiry_date"></label><input name="notes" placeholder="Notes"><button>Add document</button></form>
+<ul>{% for d in documents %}<li><b>{{ d.document_name }}</b> — {{ d.category or '' }} — Holder: {{ d.holder_name or '' }} — Expires: {{ d.expiry_date or 'Not set' }} {{ d.notes or '' }}
+<form method="POST" action="{{ url_for('delete_household_document', item_id=d.id) }}"><button class="delete">Delete</button></form></li>{% else %}<p>No documents recorded.</p>{% endfor %}</ul>
+</main></body></html>

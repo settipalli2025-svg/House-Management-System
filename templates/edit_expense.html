@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Expense</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Edit Expense</h1>
+
+    <form action="{{ url_for('update_expense', id=expense.id) }}"
+          method="POST">
+
+        <label>Category:</label>
+
+        <select name="category" required>
+            <option value="Food"
+                {% if expense.category == 'Food' %}selected{% endif %}>
+                Food
+            </option>
+
+            <option value="Electricity"
+                {% if expense.category == 'Electricity' %}selected{% endif %}>
+                Electricity
+            </option>
+
+            <option value="Water"
+                {% if expense.category == 'Water' %}selected{% endif %}>
+                Water
+            </option>
+
+            <option value="Shopping"
+                {% if expense.category == 'Shopping' %}selected{% endif %}>
+                Shopping
+            </option>
+
+            <option value="Other"
+                {% if expense.category == 'Other' %}selected{% endif %}>
+                Other
+            </option>
+        </select>
+
+        <br><br>
+
+        <label>Amount:</label>
+
+        <input type="number"
+               name="amount"
+               step="0.01"
+               min="0.01"
+               value="{{ expense.amount }}"
+               required>
+
+        <br><br>
+
+        <label>Description:</label>
+
+        <input type="text"
+               name="description"
+               value="{{ expense.description or '' }}">
+
+        <br><br>
+
+        <label>Date:</label>
+
+        <input type="date"
+               name="date"
+               value="{{ expense.date }}"
+               required>
+
+        <br><br>
+
+        <button type="submit">Update Expense</button>
+
+    </form>
+
+    <br>
+
+    <a href="/expenses">Cancel</a>
+
+</body>
+</html>

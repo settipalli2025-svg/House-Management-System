@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Household Profile</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            background: #f4f6f9;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        header {
+            background: #263238;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .profile-container {
+            max-width: 650px;
+            margin: 35px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <h1>🏡 Edit Household Profile</h1>
+        <p>Update your personal and household information</p>
+    </header>
+
+    <div class="profile-container">
+
+        <form action="/edit_profile" method="POST">
+
+            <h2>Personal Information</h2>
+
+            <label>Full Name</label>
+            <input type="text" name="full_name"
+                   value="{{ profile.full_name }}" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email"
+                   value="{{ profile.email or '' }}">
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone"
+                   value="{{ profile.phone or '' }}">
+
+            <h2>Household Information</h2>
+
+            <label>House Name</label>
+            <input type="text" name="house_name"
+                   value="{{ profile.house_name }}" required>
+
+            <label>Address</label>
+            <input type="text" name="address"
+                   value="{{ profile.address or '' }}">
+
+            <label>City</label>
+            <input type="text" name="city"
+                   value="{{ profile.city or '' }}">
+
+            <label>Number of Family Members</label>
+            <input type="number" name="family_members"
+                   min="1"
+                   value="{{ profile.family_members }}"
+                   required>
+
+            <button type="submit">
+                Save Changes
+            </button>
+
+        </form>
+
+        <a href="/" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

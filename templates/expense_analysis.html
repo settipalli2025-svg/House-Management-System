@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expense Analysis</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        header {
+            background: #263238;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        main {
+            padding: 30px;
+        }
+
+        .analysis-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #ddd;
+        }
+
+        .chart-card h2 {
+            text-align: center;
+            color: #263238;
+        }
+
+        .highlight-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 25px;
+            box-shadow: 0 3px 10px #ddd;
+        }
+
+        .highlight-card p {
+            font-size: 22px;
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 10px 18px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <h1>📊 Expense Analysis</h1>
+        <p>Understand your household spending patterns</p>
+    </header>
+
+    <main>
+
+        <!-- Highest Spending Category -->
+
+        <div class="highlight-card">
+
+            <h2>Highest Spending Category</h2>
+
+            {% if highest_category %}
+                <p>
+                    {{ highest_category.category }}
+                    - ₹{{ "%.2f"|format(highest_category.total) }}
+                </p>
+            {% else %}
+                <p>No expenses recorded yet.</p>
+            {% endif %}
+
+        </div>
+
+        <div class="analysis-container">
+
+            <!-- Monthly Expense Chart -->
+
+            <div class="chart-card">
+
+                <h2>Monthly Expenses</h2>
+
+                <canvas id="monthlyChart"></canvas>
+
+            </div>
+
+            <!-- Category Expense Chart -->
+
+            <div class="chart-card">
+
+                <h2>Category-wise Expenses</h2>
+
+                <canvas id="categoryChart"></canvas>
+
+            </div>
+
+        </div>
+
+        <a href="/" class="back-button">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+    <script>
+
+        // Monthly expense data
+
+        const monthlyLabels = {{ monthly_data | map(attribute='month') | list | tojson }};
+        const monthlyValues = {{ monthly_data | map(attribute='total') | list | tojson }};
+
+        new Chart(document.getElementById('monthlyChart'), {
+
+            type: 'bar',
+
+            data: {
+                labels: monthlyLabels,
+
+                datasets: [{
+                    label: 'Monthly Expenses (₹)',
+                    data: monthlyValues,
+                    backgroundColor: '#2563eb',
+                    borderRadius: 6
+                }]
+            },
+
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+
+        });
+
+
+        // Category-wise expense data
+
+        const categoryLabels = {{ category_data | map(attribute='category') | list | tojson }};
+        const categoryValues = {{ category_data | map(attribute='total') | list | tojson }};
+
+        new Chart(document.getElementById('categoryChart'), {
+
+            type: 'pie',
+
+            data: {
+                labels: categoryLabels,
+
+                datasets: [{
+                    label: 'Expenses',
+                    data: categoryValues
+                }]
+            },
+
+            options: {
+                responsive: true
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

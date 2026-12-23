@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inventory Management</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #263238;
+        }
+
+        .summary {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 150px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        input, select {
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button {
+            padding: 9px 14px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .add-btn {
+            background: #2563eb;
+        }
+
+        .update-btn {
+            background: #16a34a;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 13px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #263238;
+            color: white;
+        }
+
+        .low-stock {
+            color: red;
+            font-weight: bold;
+        }
+
+        .available {
+            color: green;
+            font-weight: bold;
+        }
+
+        .action-form {
+            display: inline-block;
+            margin: 3px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Household Inventory Management</h1>
+
+    <p>Manage and monitor your household supplies.</p>
+
+    <!-- SUMMARY -->
+
+    <div class="summary">
+
+        <div class="card">
+            <h3>Total Items</h3>
+            <h2>{{ total_items }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Low Stock Items</h3>
+            <h2>{{ low_stock }}</h2>
+        </div>
+
+    </div>
+
+
+    <!-- ADD ITEM -->
+
+    <h2>Add New Item</h2>
+
+    <form action="/add_inventory" method="POST">
+
+        <input
+            type="text"
+            name="item_name"
+            placeholder="Item name"
+            required
+        >
+
+        <input
+            type="number"
+            name="quantity"
+            placeholder="Quantity"
+            min="0"
+            required
+        >
+
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option value="Food">Food</option>
+            <option value="Cleaning">Cleaning</option>
+            <option value="Personal Care">Personal Care</option>
+            <option value="Kitchen">Kitchen</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <button type="submit" class="add-btn">
+            Add Item
+        </button>
+
+    </form>
+
+
+    <!-- INVENTORY TABLE -->
+
+    <h2>Available Household Items</h2>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Item Name</th>
+            <th>Quantity</th>
+            <th>Category</th>
+            <th>Stock Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for item in items %}
+
+        <tr>
+
+            <td>{{ item.id }}</td>
+
+            <td>{{ item.item_name }}</td>
+
+            <td>{{ item.quantity }}</td>
+
+            <td>{{ item.category }}</td>
+
+            <td>
+                {% if item.quantity <= 2 %}
+                    <span class="low-stock">Low Stock</span>
+                {% else %}
+                    <span class="available">Available</span>
+                {% endif %}
+            </td>
+
+            <td>
+
+                <form
+                    action="/update_inventory/{{ item.id }}"
+                    method="POST"
+                    class="action-form"
+                >
+
+                    <input
+                        type="number"
+                        name="quantity"
+                        min="0"
+                        value="{{ item.quantity }}"
+                        required
+                        style="width:65px"
+                    >
+
+                    <button type="submit" class="update-btn">
+                        Update
+                    </button>
+
+                </form>
+
+                <form
+                    action="/delete_inventory/{{ item.id }}"
+                    method="POST"
+                    class="action-form"
+                >
+
+                    <button type="submit" class="delete-btn">
+                        Delete
+                    </button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="6">No inventory items added yet.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/">← Back to Dashboard</a>
+
+</body>
+</html>

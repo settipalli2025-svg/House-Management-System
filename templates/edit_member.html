@@ -1,0 +1,44 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Family Member</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Edit Family Member</h1>
+</header>
+
+<main>
+
+    <form action="/update_member/{{ member.id }}" method="POST">
+
+        <label>Name:</label>
+        <input type="text" name="name"
+               value="{{ member.name }}" required>
+
+        <label>Age:</label>
+        <input type="number" name="age" min="0"
+               value="{{ member.age if member.age is not none else '' }}">
+
+        <label>Relationship:</label>
+        <input type="text" name="relationship"
+               value="{{ member.relationship }}" required>
+
+        <button type="submit">Update Member</button>
+
+    </form>
+
+    <br>
+
+    <a href="/family_members">Back to Family Members</a>
+
+</main>
+
+</body>
+</html>
+```

@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Monthly Budget Management</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        header {
+            background: #263238;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        main {
+            max-width: 900px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .budget-form, .budget-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px #ddd;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 11px 18px;
+            margin-top: 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .delete-button {
+            background: #dc2626;
+        }
+
+        .progress-container {
+            background: #e5e7eb;
+            height: 18px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #16a34a;
+            border-radius: 10px;
+        }
+
+        .warning {
+            color: #d97706;
+            font-weight: bold;
+        }
+
+        .danger {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .success {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <h1>💰 Monthly Budget Management</h1>
+        <p>Plan your household spending</p>
+    </header>
+
+    <main>
+
+        <!-- Add Budget Form -->
+
+        <div class="budget-form">
+
+            <h2>Set Monthly Budget</h2>
+
+            <form action="/add_budget" method="POST">
+
+                <label>Select Month</label>
+                <input type="month" name="month" required>
+
+                <label>Budget Amount (₹)</label>
+                <input type="number" name="amount"
+                       min="1" step="0.01" required>
+
+                <button type="submit">Save Budget</button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Display Budgets -->
+
+        <h2>Your Monthly Budgets</h2>
+
+        {% if budgets %}
+
+            {% for budget in budgets %}
+
+                {% set percentage = (budget.spent / budget.amount * 100) %}
+                {% set progress = [percentage, 100] | min %}
+
+                <div class="budget-card">
+
+                    <h2>{{ budget.month }}</h2>
+
+                    <p>
+                        Budget:
+                        <strong>₹{{ "%.2f"|format(budget.amount) }}</strong>
+                    </p>
+
+                    <p>
+                        Spent:
+                        <strong>₹{{ "%.2f"|format(budget.spent) }}</strong>
+                    </p>
+
+                    <p>
+                        Remaining:
+                        <strong>
+                            ₹{{ "%.2f"|format(budget.amount - budget.spent) }}
+                        </strong>
+                    </p>
+
+                    <p>
+                        Budget Used:
+                        {{ "%.1f"|format(percentage) }}%
+                    </p>
+
+                    <div class="progress-container">
+                        <div class="progress-bar"
+                             style="width: {{ progress }}%;
+                             {% if percentage >= 100 %}
+                                 background: #dc2626;
+                             {% elif percentage >= 80 %}
+                                 background: #f59e0b;
+                             {% endif %}">
+                        </div>
+                    </div>
+
+                    {% if percentage >= 100 %}
+
+                        <p class="danger">
+                            ⚠️ Budget exceeded!
+                        </p>
+
+                    {% elif percentage >= 80 %}
+
+                        <p class="warning">
+                            ⚠️ You are approaching your budget limit!
+                        </p>
+
+                    {% else %}
+
+                        <p class="success">
+                            ✓ You are within your budget.
+                        </p>
+
+                    {% endif %}
+
+                    <form action="/delete_budget/{{ budget.id }}"
+                          method="POST"
+                          onsubmit="return confirm('Delete this budget?');">
+
+                        <button type="submit" class="delete-button">
+                            Delete Budget
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No budgets added yet. Set your first monthly budget!</p>
+
+        {% endif %}
+
+        <a href="/" class="back-link">← Back to Dashboard</a>
+
+    </main>
+
+</body>
+</html>

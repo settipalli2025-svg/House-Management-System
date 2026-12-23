@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Management</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Household Task Management</h1>
+
+    <h2>Add New Task</h2>
+
+    <form action="/add_task" method="POST">
+
+        <label>Task Name:</label>
+
+        <input type="text"
+               name="task_name"
+               placeholder="Enter household task"
+               required>
+
+        <br><br>
+
+        <label>Assigned To:</label>
+
+        <input type="text"
+               name="assigned_to"
+               placeholder="Family member name"
+               required>
+
+        <br><br>
+
+        <button type="submit">Add Task</button>
+
+    </form>
+
+    <hr>
+
+    <h2>Task Summary</h2>
+
+    <p>Pending Tasks: {{ pending }}</p>
+
+    <p>Completed Tasks: {{ completed }}</p>
+
+    <hr>
+
+    <h2>All Tasks</h2>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>ID</th>
+            <th>Task</th>
+            <th>Assigned To</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for task in tasks %}
+
+        <tr>
+
+            <td>{{ task.id }}</td>
+
+            <td>{{ task.task_name }}</td>
+
+            <td>{{ task.assigned_to }}</td>
+
+            <td>{{ task.status }}</td>
+
+            <td>
+
+                {% if task.status == 'Pending' %}
+
+                <form action="/complete_task/{{ task.id }}"
+                      method="POST"
+                      style="display:inline">
+
+                    <button type="submit">
+                        Complete
+                    </button>
+
+                </form>
+
+                {% endif %}
+
+                <form action="/delete_task/{{ task.id }}"
+                      method="POST"
+                      style="display:inline">
+
+                    <button type="submit">
+                        Delete
+                    </button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/">Back to Dashboard</a>
+
+</body>
+</html>

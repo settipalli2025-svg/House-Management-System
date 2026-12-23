@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Grocery & Shopping Management</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>🛒 Grocery & Shopping Management</h1>
+    <p>Manage your household shopping list</p>
+</header>
+
+<main>
+
+    <h2>Add Shopping Item</h2>
+
+    <form action="/add_shopping" method="POST">
+
+        <label>Item Name:</label>
+        <input type="text" name="item_name" required>
+
+        <label>Category:</label>
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option value="Groceries">Groceries</option>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Fruits">Fruits</option>
+            <option value="Dairy">Dairy</option>
+            <option value="Household">Household</option>
+            <option value="Personal Care">Personal Care</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Quantity:</label>
+        <input type="number" name="quantity" min="1" required>
+
+        <label>Estimated Price (₹):</label>
+        <input type="number" name="price"
+               min="0" step="0.01" value="0" required>
+
+        <button type="submit">Add Shopping Item</button>
+
+    </form>
+
+    <hr>
+
+    <h2>Shopping Overview</h2>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Pending Items</h3>
+            <p>{{ pending_count }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Purchased Items</h3>
+            <p>{{ purchased_count }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Shopping Expenses</h3>
+            <p>₹{{ "%.2f"|format(total_spent) }}</p>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h2>Shopping List</h2>
+
+    {% if items %}
+
+    <table>
+
+        <tr>
+            <th>Item</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Date Added</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for item in items %}
+
+        <tr>
+            <td>{{ item.item_name }}</td>
+            <td>{{ item.category }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>₹{{ "%.2f"|format(item.price) }}</td>
+            <td>{{ item.status }}</td>
+            <td>{{ item.added_date }}</td>
+
+            <td>
+                <a href="/edit_shopping/{{ item.id }}">
+                    Edit
+                </a>
+
+                <form action="/delete_shopping/{{ item.id }}"
+                      method="POST"
+                      style="display:inline;"
+                      onsubmit="return confirm('Delete this item?');">
+
+                    <button type="submit">Delete</button>
+
+                </form>
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <p>No shopping items added yet.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/">Back to Dashboard</a>
+
+</main>
+
+</body>
+</html>

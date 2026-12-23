@@ -1,0 +1,90 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Family Members</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Family Members Management</h1>
+    <p>Manage your household members</p>
+</header>
+
+<main>
+
+    <h2>Add Family Member</h2>
+
+    <form action="/add_member" method="POST">
+
+        <label>Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Age:</label>
+        <input type="number" name="age" min="0">
+
+        <label>Relationship:</label>
+        <input type="text" name="relationship"
+               placeholder="Father, Mother, Sister..." required>
+
+        <button type="submit">Add Member</button>
+
+    </form>
+
+    <hr>
+
+    <h2>Registered Family Members</h2>
+
+    <h3>Total Members: {{ total_members }}</h3>
+
+    {% if members %}
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Relationship</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for member in members %}
+        <tr>
+            <td>{{ member.name }}</td>
+            <td>{{ member.age if member.age is not none else '-' }}</td>
+            <td>{{ member.relationship }}</td>
+
+            <td>
+                <a href="/edit_member/{{ member.id }}">Edit</a>
+
+                <form action="/delete_member/{{ member.id }}"
+                      method="POST"
+                      style="display:inline;"
+                      onsubmit="return confirm('Delete this member?');">
+
+                    <button type="submit">Delete</button>
+
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <p>No family members added yet.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/">Back to Dashboard</a>
+
+</main>
+
+</body>
+</html>
+```
